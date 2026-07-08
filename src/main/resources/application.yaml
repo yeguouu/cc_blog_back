@@ -1,0 +1,62 @@
+
+
+#设置启用的环境
+spring:
+#  profiles:
+#    active: dev
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://10.182.53.63:3306/test-db?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true
+    username: root
+    password: 1234
+
+
+#  # CORS配置
+#  web:
+#    cors:
+#        allowed-origins: "http://localhost:5173"
+#        allowed-methods: "*"
+#        allowed-headers: "*"
+#        allow-credentials: true
+
+#开启mp的日志输出控制台
+#mybatis-plus:
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# MyBatis-Plus 配置：
+# 关闭下划线转驼峰映射，使数据库列名与实体属性名（均为下划线风格）直接一一对应，
+# 否则 cover_url/category_id/view_count/created_at 等下划线字段会映射失败返回 null。
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+
+# 启用调试模式以查看启动错误
+debug: true
+
+---
+# 开发
+server:
+  port: 8080
+#spring:
+#  config:
+#    activate:
+#      on-profile: dev
+#---
+## 生产
+#server:
+#  port: 8081
+#spring:
+#  config:
+#    activate:
+#      on-profile: pro
+#---
+## 测试
+#server:
+#  port: 8083
+#spring:
+#  config:
+#    activate:
+#      on-profile: test
+#---
